@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Scraper</title>
+    <p style="text-align:center;">Search jobs instantly using web scraping</p>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        form {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            background-color: #0077b5;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #005f8d;
+        }
+
+        .count {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .job-card {
+            background: white;
+            padding: 15px;
+            margin: 10px auto;
+            width: 60%;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .job-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .apply-link {
+            color: #0077b5;
+            text-decoration: none;
+        }
+
+        .no-results {
+            text-align: center;
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Job Scraper</h1>
+
+    <form method="POST">
+        <input type="text" name="keyword" placeholder="Enter keyword (e.g. python)" value="{{ keyword }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <!-- ✅ Show number of jobs -->
+    {% if jobs %}
+        <div class="count">
+            {{ jobs|length }} job(s) found
+        </div>
+    {% endif %}
+
+    <!-- ❌ No results message -->
+    {% if jobs|length == 0 and keyword %}
+        <p class="no-results">No jobs found for "{{ keyword }}"</p>
+    {% endif %}
+
+    <!-- 🎯 Job Cards -->
+    {% for job in jobs %}
+        <div class="job-card">
+            <div class="job-title">{{ job.title }}</div>
+            <div>{{ job.company }}</div>
+            <div>{{ job.location }}</div>
+            <a class="apply-link" href="{{ job.link }}" target="_blank">Apply</a>
+        </div>
+    {% endfor %}
+
+</body>
+</html>
